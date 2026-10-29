@@ -256,9 +256,12 @@ const hideTopImage = [
   "worksheets", 
   "focused-reading", 
   "focused reader", 
-  "lbl-reader"
+  "lbl-reader",
+  "information-gap",
+  "info-gap",
+  "speaking"
 ].includes(lessonTypeLower) || pbTagsLower.some((t: string) => 
-  ["worksheet", "worksheets", "focused-reading", "focused reader", "lbl-reader"].includes(t)
+  ["worksheet", "worksheets", "focused-reading", "focused reader", "lbl-reader", "information-gap", "info-gap", "speaking"].includes(t)
 );
 const submissionUrl = await fetchTeacherSubmissionUrl();
 let compiledHtml = worksheet.htmlCompiled || "";
