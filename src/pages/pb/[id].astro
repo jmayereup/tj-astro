@@ -56,7 +56,6 @@ export async function getStaticPaths() {
       "chapter-book",
       "pronunciation",
       "quiz-element",
-      "information-gap",
     ];
 
     // Warn about new lesson types missing htmlCompiled so data issues surface clearly.
@@ -139,7 +138,6 @@ const newLessonTypes = [
   "chapter-book",
   "pronunciation",
   "quiz-element",
-  "information-gap",
 ];
 const isNewLessonType = newLessonTypes.includes(worksheet.lessonType || "");
 
@@ -217,7 +215,6 @@ const componentScriptMap: Record<string, string> = {
 };
 
 const lessonTypeToComponentMap: Record<string, string> = {
-  'information-gap': 'tj-info-gap',
   'chapter-book': 'tj-chapter-book',
   'quiz-element': 'tj-quiz-element',
   'speed-review': 'tj-speed-review',
@@ -628,7 +625,7 @@ const tagClassList = pbTagSlugs.filter(Boolean).map((t: string) => `tag-${t}`).j
   if (document.querySelector("tj-pocketbase-worksheet") && !customElements.get("tj-pocketbase-worksheet")) {
     const script = document.createElement("script");
     script.src =
-      "https://language-learning-worksheets.pages.dev/wc/tj-pocketbase-worksheet.es.js";
+      "https://worksheets.teacherjake.com/wc/tj-pocketbase-worksheet.es.js";
     script.type = "module";
     script.defer = true;
     document.head.appendChild(script);
