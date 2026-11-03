@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
-import partytown from '@astrojs/partytown';
 import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
@@ -9,12 +8,7 @@ export default defineConfig({
   site: 'https://www.teacherjake.com',
   prefetch: true,
   integrations: [
-    sitemap(),
-    partytown({
-      config: {
-        forward: ["sa_event"]
-      }
-    })
+    sitemap()
   ],
   image: {
     remotePatterns: [

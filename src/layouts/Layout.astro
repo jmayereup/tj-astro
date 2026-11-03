@@ -101,13 +101,12 @@ const socialImageURL = optimizedImage
     <ClientRouter />
     <slot name="head" />
 
-    <!-- Simple Analytics (Disabled) -->
-    <!--
+    <!-- Simple Analytics -->
     <script
-      type="text/partytown"
+      is:inline
+      async
       src="https://scripts.simpleanalyticscdn.com/latest.js"
     ></script>
-    -->
 
     <!-- Google AdSense & Dynamic Consent Loader -->
     <script is:inline>
@@ -147,7 +146,6 @@ const socialImageURL = optimizedImage
         scrollbar-gutter: stable;
       }
     </style>
-    <!--
     <noscript
       ><img
         src="https://queue.simpleanalyticscdn.com/noscript.gif"
@@ -157,7 +155,6 @@ const socialImageURL = optimizedImage
         height="1"
       />
     </noscript>
-    -->
     <Navigation currentLang={currentLang} currentTag={currentTag} />
 
     <main class="container mx-auto p-0 sm:p-4 max-w-6xl grow">
@@ -218,6 +215,23 @@ const socialImageURL = optimizedImage
               CC BY-NC 4.0
             </a>
           </p>
+        </div>
+        <div class="flex justify-center mt-5">
+          <a
+            href="https://www.simpleanalytics.com?utm_source=teacherjake.com&utm_content=badge"
+            referrerpolicy="origin"
+            target="_blank"
+          >
+            <img
+              src="https://simpleanalyticsbadges.com/teacherjake.com?background=transparent&text=677779&logo=ff4f64&radius=3&counter=false"
+              width="168"
+              height="40"
+              alt="Simple Analytics"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              crossorigin="anonymous"
+            />
+          </a>
         </div>
       </div>
     </footer>
