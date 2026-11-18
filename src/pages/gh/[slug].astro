@@ -228,25 +228,22 @@ const hideTopImage = tagSlugsLower.some((t: string) =>
       </button>
     </div>
     {!hideTopImage && (featureImageObj ? (
-        <div class="w-full max-h-[400px] bg-slate-50 sm:rounded-2xl sm:shadow-md mx-auto my-4 sm:my-8 overflow-hidden flex justify-center">
+        <div class="w-full max-h-[400px] bg-slate-50 sm:rounded-2xl sm:shadow-md mx-auto my-4 sm:my-8 overflow-hidden flex justify-center items-center">
           <Image 
             src={featureImageObj} 
             alt={post.title || ""} 
-            width={1200}
-            height={630}
+            width={Math.min(1200, featureImageObj.width)}
             data-pagefind-meta="image[src]"
-            class="max-h-[400px] object-contain" 
+            class="w-auto h-auto max-w-full max-h-[400px] object-contain" 
           />
         </div>
     ) : post.feature_image && (
-        <div class="w-full max-h-[400px] bg-slate-50 sm:rounded-2xl sm:shadow-md mx-auto my-4 sm:my-8 overflow-hidden flex justify-center">
+        <div class="w-full max-h-[400px] bg-slate-50 sm:rounded-2xl sm:shadow-md mx-auto my-4 sm:my-8 overflow-hidden flex justify-center items-center">
           <img 
             src={post.feature_image} 
             alt={post.title || ""} 
-            width="1200"
-            height="630"
             data-pagefind-meta="image[src]"
-            class="max-h-[400px] object-contain" 
+            class="w-auto h-auto max-w-full max-h-[400px] object-contain" 
           />
         </div>
     ))}

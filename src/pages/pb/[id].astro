@@ -378,25 +378,22 @@ const tagClassList = pbTagSlugs.filter(Boolean).map((t: string) => `tag-${t}`).j
       </button>
     </div>
     {!hideTopImage && (imageObj ? (
-        <div class="w-full max-h-[400px] bg-slate-50 sm:rounded-2xl sm:shadow-md mx-auto my-4 sm:my-8 overflow-hidden flex justify-center">
+        <div class="w-full max-h-[400px] bg-slate-50 sm:rounded-2xl sm:shadow-md mx-auto my-4 sm:my-8 overflow-hidden flex justify-center items-center">
           <Image 
             src={imageObj} 
             alt={worksheet.title || ""} 
-            width={1200}
-            height={630}
+            width={Math.min(1200, imageObj.width)}
             data-pagefind-meta="image[src]"
-            class="max-h-[400px] object-contain" 
+            class="w-auto h-auto max-w-full max-h-[400px] object-contain" 
           />
         </div>
     ) : imageUrl && (
-        <div class="w-full max-h-[400px] bg-slate-50 sm:rounded-2xl sm:shadow-md mx-auto my-4 sm:my-8 overflow-hidden flex justify-center">
+        <div class="w-full max-h-[400px] bg-slate-50 sm:rounded-2xl sm:shadow-md mx-auto my-4 sm:my-8 overflow-hidden flex justify-center items-center">
           <img 
             src={imageUrl} 
             alt={worksheet.title || ""} 
-            width="1200"
-            height="630"
             data-pagefind-meta="image[src]"
-            class="max-h-[400px] object-contain" 
+            class="w-auto h-auto max-w-full max-h-[400px] object-contain" 
           />
         </div>
     ))}
