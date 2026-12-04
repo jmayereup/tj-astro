@@ -3,29 +3,41 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout 
-  title="Privacy Policy - Teacher Jake" 
+  title="Privacy Policy - TJ Languages" 
   currentLang="english" 
   currentTag="all"
-  description="Learn about how we protect student privacy and handle data at Teacher Jake."
+  description="Learn about how we protect student privacy and handle data at TJ Languages (Teacher Jake)."
 >
   <div class="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-slate-100 mt-8 mb-12 px-4 sm:px-8 md:px-12">
-    <h1 class="text-3xl md:text-4xl font-extrabold text-[#06422f] mb-8 tracking-tight">Privacy Policy</h1>
+    <h1 class="text-3xl md:text-4xl font-extrabold text-[#06422f] mb-4 tracking-tight">Privacy Policy</h1>
+    <p class="text-sm text-slate-400 mb-8">Last updated: December 4, 2026</p>
     
     <div class="prose prose-emerald max-w-none text-slate-600 leading-relaxed font-serif">
-      <p class="text-lg mb-6">At Teacher Jake, we take student privacy seriously. We designed our tools to be learning-focused without unnecessary tracking or data collection.</p>
+      <p class="text-lg mb-6">At <strong>TJ Languages</strong> (Teacher Jake — <strong>teacherjake.com</strong> and its companion subdomains), we take student and user privacy seriously. We designed our language learning tools to be focused on education without unnecessary tracking, hidden data collection, or selling of personal information.</p>
 
-      <h2 class="text-2xl font-bold text-slate-800 mt-10 mb-4 font-sans">1. Voice Recordings</h2>
+      <h2 class="text-2xl font-bold text-slate-800 mt-10 mb-4 font-sans">1. Accounts, Login &amp; Google Sign-In</h2>
+      <p class="mb-4"><strong>No login is required</strong> to browse or use the main website (<code>www.teacherjake.com</code>) or complete its interactive lessons, worksheets, and activities.</p>
+      <p class="mb-4">Optional user accounts (including sign-in via Google OAuth) are available on our companion subdomains—such as <a href="https://books.teacherjake.com" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:underline">books.teacherjake.com</a>, <a href="https://read.teacherjake.com" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:underline">read.teacherjake.com</a>, and <a href="https://dahoot.teacherjake.com" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:underline">dahoot.teacherjake.com</a>—so that users can create free language learning resources using AI.</p>
+      <p class="mb-4">When you sign in on one of these subdomains:</p>
+      <ul class="list-disc pl-6 mb-6 space-y-2">
+        <li><strong>Data Collected:</strong> We receive basic account information required for authentication, such as your login ID, email address, and display name. We do not request access to your Google Drive, contacts, or other private Google account data.</li>
+        <li><strong>How It Is Used:</strong> Your login ID is used strictly to authenticate your session, enable AI-assisted resource creation, and associate the resources you create with your account to prevent abuse and support content moderation.</li>
+        <li><strong>Public Resources:</strong> Any language learning resources you create on our platforms are <strong>public</strong> and attached to your login ID so we can manage misuse or inappropriate content. Please do not include sensitive personal information in resources you generate.</li>
+      </ul>
+
+      <h2 class="text-2xl font-bold text-slate-800 mt-10 mb-4 font-sans">2. Student Results, Scores &amp; Progress</h2>
+      <p class="mb-4">By default, individual student results, scores, and activity progress are not tracked or saved by our application in any database.</p>
+      <p class="mb-4">For Teacher Jake's own students, quiz and activity scores are sent to Teacher Jake's Google Sheet via a Google Apps Script <strong>only</strong> if the student chooses to enter their <strong>nickname</strong>, <strong>class information</strong>, and a <strong>secret code</strong>, and then clicks <strong>Submit</strong>.</p>
+      <p class="mb-4">The secret code is required specifically to prevent other users from accidentally sending their scores to Teacher Jake.</p>
+      <p class="mb-6">Students from other classrooms or independent learners (who do not have a secret code) should take a screenshot of their results or generated report card to show their teacher, as this score data is not stored off their device.</p>
+
+      <h2 class="text-2xl font-bold text-slate-800 mt-10 mb-4 font-sans">3. Voice Recordings</h2>
       <p class="mb-6">Any voice recordings made during speaking and pronunciation activities are stored entirely <strong>locally on your device</strong> (such as your phone, tablet, or computer). These audio files are <strong>never</strong> sent to, processed by, or stored on our servers.</p>
 
-      <h2 class="text-2xl font-bold text-slate-800 mt-10 mb-4 font-sans">2. Student Results & Progress</h2>
-      <p class="mb-4">By default, individual results, scores, and activity progress are not tracked or saved by our application in any database.</p>
-      <p class="mb-4">The only exception is if a student enters a specific <strong>teacher code</strong> on a quiz. When a valid teacher code is provided and the quiz is submitted, the results are sent directly to that specific teacher's secure Google Sheet for grading purposes.</p>
-      <p class="mb-6">Otherwise, students must show their generated "Report Card" directly to their teacher in person, or take a screenshot of their results, as this data is not stored off the device.</p>
-
-      <h2 class="text-2xl font-bold text-slate-800 mt-10 mb-4 font-sans">3. Website Analytics</h2>
+      <h2 class="text-2xl font-bold text-slate-800 mt-10 mb-4 font-sans">4. Website Analytics</h2>
       <p class="mb-6">We use cookie-free, privacy-friendly basic analytics strictly to measure overall anonymous page views and understand which worksheets and learning tools are most helpful. We do not use analytics to track individual users, identify students, or follow anyone across the web.</p>
 
-      <h2 class="text-2xl font-bold text-slate-800 mt-10 mb-4 font-sans">4. Google Ads & Third-Party Cookies</h2>
+      <h2 class="text-2xl font-bold text-slate-800 mt-10 mb-4 font-sans">5. Google Ads &amp; Third-Party Cookies</h2>
       <p class="mb-4">We display advertisements served by Google AdSense to help support the ongoing development of learning materials on this site.</p>
       <p class="mb-4">To serve personalized ads, third-party vendors, including Google, use cookies to show ads based on a user's prior visits to our website or other websites on the Internet.</p>
       <p class="mb-4">Google's use of advertising cookies enables it and its partners to serve ads to our users based on their visits to this site and/or other sites on the Internet.</p>
@@ -36,12 +48,16 @@ import Layout from '../layouts/Layout.astro';
         <li>Use the <a href="http://optout.networkadvertising.org" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:underline">Network Advertising Initiative</a> opt-out tool to manage advertising preferences.</li>
       </ul>
 
-      <h2 class="text-2xl font-bold text-slate-800 mt-10 mb-4 font-sans">5. Managing Cookie Consent</h2>
+      <h2 class="text-2xl font-bold text-slate-800 mt-10 mb-4 font-sans">6. Managing Cookie Consent</h2>
       <p class="mb-4">When you first visit our site, you will see a cookie consent banner allowing you to Accept All, Decline All, or customize your preferences for essential, analytics, or marketing cookies.</p>
       <p class="mb-6">You can change or revoke your consent preferences at any time. Simply <a href="#" class="open-cookie-settings text-emerald-700 font-semibold hover:underline">click here to manage your cookie preferences</a> to open the preferences dashboard and adjust your choices.</p>
 
-      <h2 class="text-2xl font-bold text-slate-800 mt-14 mb-6 pt-4 font-sans">6. Subdomain-Specific Privacy Policies</h2>
-      <p class="mb-6">Teacher Jake operates specialized platforms hosted on separate subdomains. Each platform maintains its own privacy policy detailing how data is processed:</p>
+      <h2 class="text-2xl font-bold text-slate-800 mt-10 mb-4 font-sans">7. Data Sharing, Retention &amp; Deletion</h2>
+      <p class="mb-4">We never sell, rent, or trade your personal information to third parties. Data is only processed by essential infrastructure services needed to operate the platform (such as authentication providers, hosting, and Google Sheets via Google Apps Script when a student explicitly submits a score with a secret code).</p>
+      <p class="mb-6">If you have signed in on one of our subdomains and would like to request deletion of your account information or content you created, please reach out through our <a href="/contact" class="text-emerald-700 font-semibold hover:underline">Contact Page</a>.</p>
+
+      <h2 class="text-2xl font-bold text-slate-800 mt-14 mb-6 pt-4 font-sans">8. Subdomain-Specific Privacy Policies</h2>
+      <p class="mb-6">Teacher Jake operates specialized platforms hosted on separate subdomains. Additional details for specific platforms are available below:</p>
       
       <div class="my-8 p-6 md:p-8 bg-emerald-50/60 rounded-2xl border border-emerald-100 font-sans space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
