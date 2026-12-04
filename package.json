@@ -9,12 +9,12 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/partytown": "^2.1.7",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/partytown": "^2.1.9",
+    "@astrojs/sitemap": "^3.7.7",
     "@aws-sdk/client-s3": "^3.1108.0",
     "@tailwindcss/vite": "^4.3.3",
     "@tryghost/content-api": "^1.12.3",
-    "astro": "^7.4.5",
+    "astro": "^7.4.14",
     "dotenv": "^17.4.2",
     "mime-types": "^3.0.2",
     "pocketbase": "^0.27.1",
