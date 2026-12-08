@@ -8,8 +8,8 @@ const { currentLang, currentTag = 'all' } = Astro.props;
     const isAll = filter.id === 'all';
     const isActive = currentTag === filter.id;
     
-    let href = `/${currentLang}/tag/${filter.id}`;
-    if (isAll) href = `/${currentLang}`;
+    let href = `/${currentLang}/tag/${filter.id}/`;
+    if (isAll) href = `/${currentLang}/`;
 
     return (
       <a 

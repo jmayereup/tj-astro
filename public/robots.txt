@@ -28,3 +28,5 @@ Allow: /
 
 User-agent: Pinterestbot
 Allow: /
+
+Sitemap: https://www.teacherjake.com/sitemap-index.xml

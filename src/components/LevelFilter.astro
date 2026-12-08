@@ -27,15 +27,15 @@ const LEVELS = [
         
         if (currentTag === 'all') {
           if (level.id === 'all') {
-            href = `/${currentLang}`;
+            href = `/${currentLang}/`;
           } else {
-            href = `/${currentLang}/level/${level.id}`;
+            href = `/${currentLang}/level/${level.id}/`;
           }
         } else {
           if (level.id === 'all') {
-            href = `/${currentLang}/tag/${currentTag}`;
+            href = `/${currentLang}/tag/${currentTag}/`;
           } else {
-            href = `/${currentLang}/tag/${currentTag}/level/${level.id}`;
+            href = `/${currentLang}/tag/${currentTag}/level/${level.id}/`;
           }
         }
 

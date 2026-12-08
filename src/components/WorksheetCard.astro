@@ -43,7 +43,7 @@ const levelTag = post.tags?.find((tag: any) =>
 );
 
 const isPb = post.type === "pb" || post.source === "pocketbase";
-const href = isPb ? `/pb/${post.slug || post.id}` : `/gh/${post.slug}`;
+const href = isPb ? `/pb/${post.slug || post.id}/` : `/gh/${post.slug}/`;
 
 // Activity Type Detection & Tag Normalization
 const postTags = post.tags || [];
