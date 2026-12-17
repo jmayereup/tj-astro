@@ -256,6 +256,7 @@ export enum WorksheetsLessonTypeOptions {
 	"pronunciation" = "pronunciation",
 	"tj-test" = "tj-test",
 	"quiz-element" = "quiz-element",
+	"custom-html" = "custom-html",
 }
 export type WorksheetsRecord<Tcontent = unknown> = {
 	audioFile?: FileNameString

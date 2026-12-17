@@ -24,7 +24,8 @@ export async function getStaticPaths() {
     ["information-gap", "pronunciation", "speaking"],
     ["listening"],
     ["grammar-game", "word-blaster", "grammar-hearts", "speed-review", "quiz-element", "quiz"],
-    ["worksheet"]
+    ["worksheet"],
+    ["custom-html"]
   ];
 
   function getCategoryGroup(cat: string): string[] {
@@ -140,10 +141,20 @@ const newLessonTypes = [
   "quiz-element",
 ];
 const isNewLessonType = newLessonTypes.includes(worksheet.lessonType || "");
+const isCustomHtml = worksheet.lessonType === "custom-html";
+const customHtmlSearchText = isCustomHtml && typeof worksheet.content === "string"
+  ? worksheet.content
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 600)
+  : "";
 
 let content: any;
-if (isNewLessonType) {
-  // New lesson types render htmlCompiled only; `content` is unused at render time.
+if (isNewLessonType || isCustomHtml) {
+  // New lesson types and custom-html do not parse JSON into `content`.
   content = {};
 } else if (typeof worksheet.content === "string") {
   try {
@@ -259,9 +270,10 @@ const hideTopImage = [
   "lbl-reader",
   "information-gap",
   "info-gap",
-  "speaking"
+  "speaking",
+  "custom-html"
 ].includes(lessonTypeLower) || pbTagsLower.some((t: string) => 
-  ["worksheet", "worksheets", "focused-reading", "focused reader", "lbl-reader", "information-gap", "info-gap", "speaking"].includes(t)
+  ["worksheet", "worksheets", "focused-reading", "focused reader", "lbl-reader", "information-gap", "info-gap", "speaking", "custom-html"].includes(t)
 );
 const submissionUrl = await fetchTeacherSubmissionUrl();
 let compiledHtml = worksheet.htmlCompiled || "";
@@ -358,11 +370,14 @@ const tagClassList = pbTagSlugs.filter(Boolean).map((t: string) => `tag-${t}`).j
     })();
   </script>
 
-  <article class={`relative prose pt-2 lg:prose-xl max-w-[720px] mx-auto ${tagClassList}`} data-pagefind-body>
+  <article class={`relative prose pt-2 lg:prose-xl ${isCustomHtml ? 'max-w-5xl' : 'max-w-[720px]'} mx-auto ${tagClassList}`} data-pagefind-body>
     <h1 class="text-4xl font-extrabold mt-4 mb-6 text-slate-900 tracking-tight px-4 sm:px-0" data-pagefind-meta="title">
       {worksheet.title}
     </h1>
     <p class="sr-only">{worksheet.seo || worksheet.description}</p>
+    {customHtmlSearchText && (
+      <p class="sr-only">{customHtmlSearchText}</p>
+    )}
     <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center w-full mb-4 sm:mb-8 not-prose gap-2 sm:gap-0">
       <div class="order-1 sm:order-0 w-full sm:w-auto flex justify-center sm:justify-start">
         <ShareButtons title={worksheet.title} description={worksheet.seo || worksheet.description} class="justify-center! sm:justify-start! m-0!" />
@@ -402,7 +417,31 @@ const tagClassList = pbTagSlugs.filter(Boolean).map((t: string) => `tag-${t}`).j
     )}
 
     {
-      isNewLessonType ? (
+      isCustomHtml ? (
+        <div class="not-prose my-6 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-3 bg-slate-50 border-b border-slate-200">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+              Interactive Page
+            </span>
+            <a
+              href={`/standalone/${worksheet.id}.html`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-800 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-2xs transition-colors"
+            >
+              Open Fullscreen ↗
+            </a>
+          </div>
+          <iframe
+            src={`/standalone/${worksheet.id}.html`}
+            title={worksheet.title || "Interactive Page"}
+            sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-downloads allow-popups-to-escape-sandbox"
+            allow="microphone; camera; autoplay; clipboard-write; fullscreen"
+            loading="lazy"
+            class="w-full h-[78vh] min-h-[560px] border-0 bg-white block"
+          />
+        </div>
+      ) : isNewLessonType ? (
         <div class="worksheet-content" set:html={compiledHtml} />
       ) : (
         <>

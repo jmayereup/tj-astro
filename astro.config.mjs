@@ -8,7 +8,9 @@ export default defineConfig({
   site: 'https://www.teacherjake.com',
   prefetch: true,
   integrations: [
-    sitemap()
+    sitemap({
+      filter: (page) => !page.includes('/standalone/')
+    })
   ],
   image: {
     remotePatterns: [

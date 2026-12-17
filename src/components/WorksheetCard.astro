@@ -81,6 +81,7 @@ if (isPb) {
   else if (lessonType === "chapter-book") activityType = "CHAPTER STORY";
   else if (lessonType === "pronunciation") activityType = "PRONUNCIATION";
   else if (lessonType === "quiz-element") activityType = "QUIZ";
+  else if (lessonType === "custom-html") activityType = "INTERACTIVE APP";
 } else {
   if (allCleanTags.includes("lbl-reader")) activityType = "LINE-BY-LINE STORY";
   else if (allCleanTags.includes("book") && allCleanTags.includes("blb")) activityType = "BILINGUAL STORY";
