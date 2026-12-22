@@ -15,6 +15,7 @@ import { getAllPosts } from "../../lib/ghost-utils";
 import { mapPbRecord } from "../../lib/pb-worksheet-mapper";
 import { transformComponentsToScripts } from "../../utils/transformComponentsToScripts";
 import { PUBLIC_SUBMISSION_URL } from "../../lib/env";
+import { getDefaultLessonPlaceholder } from "../../lib/lesson-placeholders";
 
 export async function getStaticPaths() {
   // Defined inside getStaticPaths so Vite's prerender bundler captures them
@@ -188,6 +189,15 @@ if (worksheet.image) {
     imageUrl = resolved;
   } else {
     imageUrl = `https://files.teacherjake.com/${worksheet.collectionId || 'worksheets'}/${worksheet.id}/${worksheet.image}`;
+  }
+}
+
+if (!imageObj && !imageUrl) {
+  const defaultPlaceholder = getDefaultLessonPlaceholder(worksheet.lessonType);
+  if (defaultPlaceholder) {
+    imageObj = defaultPlaceholder;
+    const optimized = await getImage({ src: defaultPlaceholder, width: 1200 });
+    imageUrl = optimized.src;
   }
 }
 

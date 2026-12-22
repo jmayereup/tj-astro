@@ -1,7 +1,7 @@
 import type { RecordModel } from "pocketbase";
 import { resolveLocalizedImage } from "../utils/assetResolver";
 import { slugify } from "../utils/slugify";
-import wordBlasterPlaceholder from "../assets/images/word-blaster-placeholder.png";
+import { getDefaultLessonPlaceholder } from "./lesson-placeholders";
 
 /**
  * Maps a raw PocketBase worksheet record into the normalized post shape
@@ -31,8 +31,8 @@ export async function mapPbRecord(record: RecordModel): Promise<Record<string, a
     }
   }
 
-  if (!featureImage && record.lessonType === "word-blaster") {
-    featureImage = wordBlasterPlaceholder;
+  if (!featureImage) {
+    featureImage = getDefaultLessonPlaceholder(record.lessonType);
   }
 
   if (!featureImage && record.videoUrl) {
