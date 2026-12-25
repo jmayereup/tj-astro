@@ -201,9 +201,17 @@ if (!imageObj && !imageUrl) {
   }
 }
 
-let audioFileUrl = worksheet.audioFile
-  ? resolveLocalizedAsset("pb", worksheet.id, worksheet.audioFile, worksheet.collectionId)
-  : undefined;
+const parsedCustomConfig = typeof worksheet.customConfig === "string"
+  ? (() => { try { return JSON.parse(worksheet.customConfig); } catch { return null; } })()
+  : worksheet.customConfig;
+const customAudioUrl = typeof parsedCustomConfig?.audioUrl === "string"
+  ? parsedCustomConfig.audioUrl.trim()
+  : "";
+let audioFileUrl = customAudioUrl
+  ? customAudioUrl
+  : worksheet.audioFile
+    ? resolveLocalizedAsset("pb", worksheet.id, worksheet.audioFile, worksheet.collectionId)
+    : undefined;
 
 const parsedLesson = {
   ...worksheet,
@@ -272,7 +280,34 @@ const lessonTypeLower = (worksheet.lessonType || "").toLowerCase();
 const pbTagsLower = (worksheet.tags || []).map((t: any) => 
   (typeof t === "string" ? t : t.name || t.slug || "").toLowerCase()
 );
-const hideTopImage = [
+const getYouTubeEmbedUrl = (url?: string): string => {
+  if (!url) return "";
+  const trimmed = url.trim();
+  if (!trimmed) return "";
+  const match = trimmed.match(
+    /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|v\/|shorts\/|live\/))([a-zA-Z0-9_-]{11})/
+  );
+  if (!match) return trimmed;
+  let startSeconds = 0;
+  try {
+    const parsed = new URL(trimmed);
+    const raw = (parsed.searchParams.get("start") || parsed.searchParams.get("t") || "").trim();
+    if (/^\d+$/.test(raw)) {
+      startSeconds = parseInt(raw, 10);
+    } else if (raw) {
+      const h = raw.match(/(\d+)h/i);
+      const m = raw.match(/(\d+)m/i);
+      const s = raw.match(/(\d+)s/i);
+      if (h) startSeconds += parseInt(h[1], 10) * 3600;
+      if (m) startSeconds += parseInt(m[1], 10) * 60;
+      if (s) startSeconds += parseInt(s[1], 10);
+    }
+  } catch {}
+  const base = `https://www.youtube.com/embed/${match[1]}`;
+  return startSeconds > 0 ? `${base}?start=${startSeconds}` : base;
+};
+
+const hideTopImage = ([
   "worksheet", 
   "worksheets", 
   "focused-reading", 
@@ -284,12 +319,20 @@ const hideTopImage = [
   "custom-html"
 ].includes(lessonTypeLower) || pbTagsLower.some((t: string) => 
   ["worksheet", "worksheets", "focused-reading", "focused reader", "lbl-reader", "information-gap", "info-gap", "speaking", "custom-html"].includes(t)
-);
+)) || (Boolean(worksheet.isVideoLesson && worksheet.videoUrl) && !worksheet.image);
 const submissionUrl = await fetchTeacherSubmissionUrl();
 let compiledHtml = worksheet.htmlCompiled || "";
 if (isNewLessonType && compiledHtml) {
   compiledHtml = transformComponentsToScripts(compiledHtml, submissionUrl);
 }
+const needsFallbackVideoEmbed =
+  isNewLessonType &&
+  Boolean(worksheet.isVideoLesson && worksheet.videoUrl) &&
+  !compiledHtml.includes("tj-lesson-video") &&
+  !compiledHtml.includes("youtube.com/embed/");
+const fallbackVideoEmbedUrl = needsFallbackVideoEmbed
+  ? getYouTubeEmbedUrl(worksheet.videoUrl)
+  : "";
 const pbTagSlugs = (worksheet.tags || []).map((t: any) => 
   (typeof t === "string" ? t : t.slug || t.name || "").toLowerCase()
 );
@@ -452,7 +495,20 @@ const tagClassList = pbTagSlugs.filter(Boolean).map((t: string) => `tag-${t}`).j
           />
         </div>
       ) : isNewLessonType ? (
-        <div class="worksheet-content" set:html={compiledHtml} />
+        <>
+          {fallbackVideoEmbedUrl && (
+            <div class="tj-lesson-video relative w-full pt-[56.25%] rounded-2xl overflow-hidden bg-black mb-6 shadow-lg">
+              <iframe
+                src={fallbackVideoEmbedUrl}
+                title={`${worksheet.title || "Lesson"} video`}
+                class="absolute top-0 left-0 w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              />
+            </div>
+          )}
+          <div class="worksheet-content" set:html={compiledHtml} />
+        </>
       ) : (
         <>
           <!-- Web Component Wrapper -->
