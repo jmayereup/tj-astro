@@ -10,7 +10,7 @@ This document provides a comprehensive structural and technical overview of `tj-
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) via `@tailwindcss/vite`
 - **Search Engine**: [Pagefind](https://pagefind.app/) static search index generated post-build (`pagefind --site dist`)
 - **Data & CMS Layer**:
-  - **Ghost CMS**: Headless CMS via `@tryghost/content-api` with fallback offline snapshot (`src/data/ghost-posts.json`).
+  - **Ghost Archive**: Static posts served strictly from the frozen offline snapshot (`src/data/ghost-posts.json`). Live Ghost CMS API support (`@tryghost/content-api`, `src/lib/ghost.ts`, `scripts/freeze-ghost.mjs`) has been removed.
   - **PocketBase**: Self-hosted backend accessed via `pocketbase` SDK and TypeScript schemas (`pocketbase-types.ts`).
 - **Media & Asset Storage**: Local static assets served from `public/` or external Cloudflare R2 bucket storage via AWS S3 SDK (`@aws-sdk/client-s3`).
 - **Interactive UI Engine**: Custom web components (`tj-components`, e.g., `<tj-quiz-element>`, `<tj-chapter-book>`) transformed at build time.
@@ -22,14 +22,13 @@ This document provides a comprehensive structural and technical overview of `tj-
 ```mermaid
 flowchart TD
     subgraph Data Sources
-        Ghost[Ghost CMS API]
         PB[PocketBase DB]
         JSON[ghost-posts.json Snapshot]
     end
 
     subgraph Data & Asset Pipeline
         Env[src/lib/env.ts Validation]
-        GhostLib[src/lib/ghost.ts]
+        GhostLib[src/lib/ghost-utils.ts]
         PBLib[src/lib/pocketbase.ts]
         DL[scripts/download-assets.mjs]
         R2[Cloudflare R2 Bucket]
@@ -47,12 +46,9 @@ flowchart TD
         Dist[dist/ Static Output]
     end
 
-    Ghost -->|API / Freeze script| JSON
     JSON --> GhostLib
-    Ghost --> GhostLib
     PB --> PBLib
 
-    GhostLib --> DL
     PBLib --> DL
     DL --> R2
 
@@ -70,14 +66,13 @@ flowchart TD
 ## 3. Key Components & Subsystems
 
 ### 3.1 Data Layer & CMS Integrations
-- **Ghost CMS (`src/lib/ghost.ts` & `src/lib/ghost-utils.ts`)**:
-  - Fetches posts, pages, and tags from Ghost Content API.
-  - Includes offline snapshot fallback (`scripts/freeze-ghost.mjs` outputs `src/data/ghost-posts.json`) if API credentials are not supplied during local builds.
+- **Ghost Archive (`src/lib/ghost-utils.ts`)**:
+  - Reads frozen Ghost posts strictly from `src/data/ghost-posts.json`. Live Ghost CMS API support (`@tryghost/content-api`, `src/lib/ghost.ts`, `scripts/freeze-ghost.mjs`, `GHOST_API_URL`, `GHOST_CONTENT_API_KEY`) has been removed.
 - **PocketBase (`src/lib/pocketbase.ts` & `src/lib/pb-worksheet-mapper.ts`)**:
   - Interacts with PocketBase collections (`worksheets`, `topics`, `levels`, `tags`).
   - Uses typed interface mapping generated in `pocketbase-types.ts`.
 - **Environment Management (`src/lib/env.ts`)**:
-  - Centralizes configuration for build and runtime environments (`GHOST_API_URL`, `GHOST_CONTENT_API_KEY`, `PUBLIC_POCKETBASE_URL`, `PUBLIC_SUBMISSION_URL`).
+  - Centralizes configuration for build and runtime environments (`PUBLIC_POCKETBASE_URL`, `PUBLIC_SUBMISSION_URL`).
   - `.env` files are used strictly for **local development**. Production build variables and secrets must be configured directly in **Cloudflare Pages** settings (`Settings -> Environment Variables / Secrets`).
   - `PUBLIC_SUBMISSION_URL` intentionally defaults to an empty string (`''`) to prevent security/privacy leaks when repository forks or clones are built without explicitly configured credentials.
 

@@ -3,10 +3,9 @@
  *
  * Syncs media assets to local src/assets/ (images) and Cloudflare R2 (audio/files).
  *
- * Ghost section: Ghost content is now frozen (src/data/ghost-posts.json).
+ * Ghost section: Ghost content is frozen (src/data/ghost-posts.json).
  * All Ghost images are already committed to src/assets/ghost-assets/ and all
- * Ghost audio/files are already on R2. The syncGhostAssets() call below is a
- * fast no-op on every normal build (it checks before downloading).
+ * Ghost audio/files are already on R2. Live Ghost API support has been removed.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,8 +18,6 @@ if (fs.existsSync('.env')) {
 }
 
 // Environment variables
-const GHOST_URL = process.env.GHOST_API_URL || '';
-const GHOST_KEY = process.env.GHOST_CONTENT_API_KEY || '';
 const PB_URL = process.env.PUBLIC_POCKETBASE_URL || 'https://pb.teacherjake.com';
 
 const SRC_ASSETS_DIR = path.join(process.cwd(), 'src', 'assets');
@@ -199,14 +196,7 @@ function getFilenameFromUrl(url, id) {
   }
 }
 
-// 1. Ghost Asset Discovery (Disabled - Ghost is decommissioned and content is frozen)
-async function syncGhostAssets() {
-  // Ghost CMS has been decommissioned and content is frozen in src/data/ghost-posts.json.
-  // All Ghost assets are committed to src/assets/ghost-assets/ or saved on R2.
-  return;
-}
-
-// 2. PocketBase Asset Discovery
+// PocketBase Asset Discovery
 async function syncPbAssets() {
   console.log('Syncing PocketBase assets...');
   
@@ -266,7 +256,6 @@ if (fs.existsSync(tmpDir)) fs.rmSync(tmpDir, { recursive: true });
 // Main execution
 (async () => {
   const startTime = Date.now();
-  await syncGhostAssets();
   await syncPbAssets();
 
   // Clean up temp dir
